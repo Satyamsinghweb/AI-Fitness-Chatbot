@@ -1,0 +1,363 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;500;600&display=swap');
+
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+/* ═══════════════════════════════════
+   BODY — deep space background
+═══════════════════════════════════ */
+body{
+  background:#03040a;
+  font-family:'Rajdhani',sans-serif;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  min-height:100vh;
+  color:white;
+  overflow:hidden;
+  position:relative;
+}
+
+/* STAR FIELD */
+body::before{
+  content:'';
+  position:fixed;
+  inset:0;
+  background-image:
+    radial-gradient(1px 1px at 10% 20%, rgba(255,255,255,0.6) 0%, transparent 100%),
+    radial-gradient(1px 1px at 30% 60%, rgba(255,255,255,0.4) 0%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 50% 10%, rgba(255,255,255,0.7) 0%, transparent 100%),
+    radial-gradient(1px 1px at 70% 80%, rgba(255,255,255,0.5) 0%, transparent 100%),
+    radial-gradient(1px 1px at 85% 35%, rgba(255,255,255,0.6) 0%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 20% 90%, rgba(255,255,255,0.4) 0%, transparent 100%),
+    radial-gradient(1px 1px at 60% 45%, rgba(255,255,255,0.5) 0%, transparent 100%),
+    radial-gradient(1px 1px at 90% 70%, rgba(255,255,255,0.3) 0%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 40% 30%, rgba(255,255,255,0.6) 0%, transparent 100%),
+    radial-gradient(1px 1px at 75% 15%, rgba(255,255,255,0.4) 0%, transparent 100%);
+  pointer-events:none;
+  z-index:0;
+  animation:twinkle 4s ease-in-out infinite alternate;
+}
+@keyframes twinkle{
+  0%{opacity:0.6;}
+  100%{opacity:1;}
+}
+
+/* PLASMA BLOBS */
+body::after{
+  content:'';
+  position:fixed;
+  inset:0;
+  background:
+    radial-gradient(ellipse 600px 400px at 10% 0%, rgba(0,255,163,0.12) 0%, transparent 70%),
+    radial-gradient(ellipse 500px 500px at 90% 100%, rgba(0,180,255,0.10) 0%, transparent 70%),
+    radial-gradient(ellipse 300px 300px at 50% 50%, rgba(120,0,255,0.06) 0%, transparent 70%);
+  pointer-events:none;
+  z-index:0;
+  animation:plasmaShift 10s ease-in-out infinite alternate;
+}
+@keyframes plasmaShift{
+  0%{filter:hue-rotate(0deg) blur(0px);}
+  100%{filter:hue-rotate(40deg) blur(2px);}
+}
+
+/* ═══════════════════════════════════
+   CHAT CONTAINER — cyber glass card
+═══════════════════════════════════ */
+.chat-container{
+  width:460px;
+  background:rgba(5,10,20,0.75);
+  backdrop-filter:blur(30px) saturate(1.5);
+  -webkit-backdrop-filter:blur(30px) saturate(1.5);
+  border-radius:20px;
+  padding:28px 24px 20px;
+  position:relative;
+  z-index:10;
+  animation:bootUp 0.7s cubic-bezier(.22,1,.36,1) both;
+  /* inner glow */
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.07),
+    inset 0 -1px 0 rgba(0,255,163,0.05),
+    0 0 0 1px rgba(0,255,163,0.15),
+    0 30px 80px rgba(0,0,0,0.8),
+    0 0 60px rgba(0,255,163,0.05),
+    0 0 120px rgba(0,180,255,0.04);
+}
+@keyframes bootUp{
+  0%{opacity:0;transform:scale(0.9) translateY(40px);filter:blur(10px);}
+  60%{filter:blur(0px);}
+  100%{opacity:1;transform:scale(1) translateY(0);}
+}
+
+/* ANIMATED BORDER — rotating conic gradient */
+.chat-container::before{
+  content:'';
+  position:absolute;
+  inset:-2px;
+  border-radius:22px;
+  background:conic-gradient(
+    from var(--angle,0deg),
+    transparent 0deg,
+    #00ffa3 60deg,
+    #00c8ff 120deg,
+    transparent 180deg,
+    transparent 360deg
+  );
+  z-index:-1;
+  animation:rotateBorder 3s linear infinite;
+}
+@property --angle{
+  syntax:'<angle>';
+  initial-value:0deg;
+  inherits:false;
+}
+@keyframes rotateBorder{
+  to{--angle:360deg;}
+}
+
+/* Fallback for browsers without @property */
+@supports not (background:conic-gradient(from 1deg,red,blue)){
+  .chat-container::before{
+    background:linear-gradient(120deg,#00ffa3,#00c8ff,#7b5ea7,#00ffa3);
+    background-size:300% 300%;
+    animation:fallbackBorder 3s linear infinite;
+  }
+  @keyframes fallbackBorder{
+    0%{background-position:0% 50%;}
+    100%{background-position:300% 50%;}
+  }
+}
+
+/* SCANLINE OVERLAY */
+.chat-container::after{
+  content:'';
+  position:absolute;
+  inset:0;
+  border-radius:20px;
+  background:repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0,255,163,0.015) 2px,
+    rgba(0,255,163,0.015) 4px
+  );
+  pointer-events:none;
+  z-index:1;
+}
+
+/* ═══════════════════════════════════
+   HEADER
+═══════════════════════════════════ */
+h2{
+  text-align:center;
+  font-family:'Orbitron',monospace;
+  font-size:1.15rem;
+  font-weight:900;
+  letter-spacing:3px;
+  text-transform:uppercase;
+  margin-bottom:20px;
+  position:relative;
+  z-index:2;
+  background:linear-gradient(90deg,#00ffa3,#00e0ff,#00ffa3);
+  background-size:200% auto;
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+  animation:shimmerText 3s linear infinite;
+  /* neon text shadow workaround via filter */
+  filter:drop-shadow(0 0 12px rgba(0,255,163,0.5));
+}
+@keyframes shimmerText{
+  0%{background-position:0% center;}
+  100%{background-position:200% center;}
+}
+
+/* ═══════════════════════════════════
+   CHAT WINDOW
+═══════════════════════════════════ */
+#chat{
+  height:340px;
+  overflow-y:auto;
+  padding-right:8px;
+  scroll-behavior:smooth;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  position:relative;
+  z-index:2;
+}
+
+/* Fancy scrollbar */
+#chat::-webkit-scrollbar{width:3px;}
+#chat::-webkit-scrollbar-track{background:rgba(255,255,255,0.03);border-radius:99px;}
+#chat::-webkit-scrollbar-thumb{
+  background:linear-gradient(180deg,#00ffa3,#00c8ff);
+  border-radius:99px;
+  box-shadow:0 0 6px #00ffa3;
+}
+
+/* ═══════════════════════════════════
+   MESSAGE BUBBLES
+═══════════════════════════════════ */
+.user,
+.bot{
+  padding:12px 16px;
+  border-radius:14px;
+  font-size:13.5px;
+  line-height:1.65;
+  max-width:82%;
+  word-break:break-word;
+  animation:msgSlide 0.35s cubic-bezier(.22,1,.36,1) both;
+  position:relative;
+}
+@keyframes msgSlide{
+  from{opacity:0;transform:translateY(12px) scale(0.95);}
+  to{opacity:1;transform:translateY(0) scale(1);}
+}
+
+/* USER bubble — glowing pill */
+.user{
+  background:linear-gradient(135deg,#00c896 0%,#00e8b0 100%);
+  color:#031510;
+  font-weight:700;
+  margin-left:auto;
+  border-bottom-right-radius:3px;
+  box-shadow:
+    0 4px 20px rgba(0,200,150,0.4),
+    0 0 30px rgba(0,200,150,0.15),
+    inset 0 1px 0 rgba(255,255,255,0.3);
+}
+.user::after{
+  content:'';
+  position:absolute;
+  inset:0;
+  border-radius:inherit;
+  background:linear-gradient(180deg,rgba(255,255,255,0.15) 0%,transparent 60%);
+  pointer-events:none;
+}
+
+/* BOT bubble — dark glass */
+.bot{
+  background:rgba(255,255,255,0.05);
+  border:1px solid rgba(0,255,163,0.12);
+  color:#c8f0e8;
+  border-bottom-left-radius:3px;
+  box-shadow:
+    0 4px 20px rgba(0,0,0,0.4),
+    inset 0 1px 0 rgba(255,255,255,0.05);
+}
+.bot strong{
+  color:#00ffa3;
+  font-family:'Orbitron',monospace;
+  font-size:11px;
+  letter-spacing:1px;
+}
+
+/* ═══════════════════════════════════
+   INPUT AREA
+═══════════════════════════════════ */
+.input-box{
+  display:flex;
+  gap:10px;
+  margin-top:16px;
+  position:relative;
+  z-index:2;
+  background:rgba(255,255,255,0.04);
+  border:1px solid rgba(0,255,163,0.12);
+  border-radius:12px;
+  padding:6px 6px 6px 14px;
+  transition:border-color 0.3s,box-shadow 0.3s,background 0.3s;
+}
+.input-box:focus-within{
+  border-color:rgba(0,255,163,0.45);
+  background:rgba(0,255,163,0.04);
+  box-shadow:
+    0 0 0 3px rgba(0,255,163,0.08),
+    0 0 20px rgba(0,255,163,0.08);
+}
+
+input{
+  flex:1;
+  background:transparent;
+  border:none;
+  outline:none;
+  color:white;
+  font-family:'Rajdhani',sans-serif;
+  font-size:14px;
+  font-weight:500;
+  letter-spacing:0.3px;
+}
+input::placeholder{
+  color:rgba(255,255,255,0.25);
+  font-style:italic;
+}
+
+/* ═══════════════════════════════════
+   SEND BUTTON — cyber neon
+═══════════════════════════════════ */
+button{
+  padding:10px 20px;
+  border:none;
+  border-radius:9px;
+  background:linear-gradient(135deg,#00c896,#00e8b0);
+  color:#031510;
+  font-weight:700;
+  font-family:'Orbitron',monospace;
+  font-size:11px;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+  cursor:pointer;
+  position:relative;
+  overflow:hidden;
+  transition:all 0.25s cubic-bezier(.22,1,.36,1);
+  box-shadow:
+    0 4px 20px rgba(0,200,150,0.4),
+    0 0 0 1px rgba(0,255,163,0.3),
+    inset 0 1px 0 rgba(255,255,255,0.25);
+}
+
+/* Shimmer sweep on button */
+button::before{
+  content:'';
+  position:absolute;
+  top:0;
+  left:-100%;
+  width:60%;
+  height:100%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,0.35),transparent);
+  skewX:-20deg);
+  transition:left 0.5s;
+}
+button:hover::before{left:150%;}
+
+/* Pulse ring on hover */
+button::after{
+  content:'';
+  position:absolute;
+  inset:0;
+  border-radius:9px;
+  box-shadow:0 0 0 0 rgba(0,255,163,0.6);
+  animation:none;
+}
+button:hover{
+  transform:scale(1.07) translateY(-2px);
+  box-shadow:
+    0 8px 30px rgba(0,200,150,0.6),
+    0 0 50px rgba(0,255,163,0.2),
+    0 0 0 1px rgba(0,255,163,0.5),
+    inset 0 1px 0 rgba(255,255,255,0.3);
+}
+button:hover::after{
+  animation:pulseRing 0.6s ease-out forwards;
+}
+@keyframes pulseRing{
+  0%{box-shadow:0 0 0 0 rgba(0,255,163,0.5);}
+  100%{box-shadow:0 0 0 14px rgba(0,255,163,0);}
+}
+button:active{
+  transform:scale(0.96);
+  box-shadow:0 2px 10px rgba(0,200,150,0.3);
+}
